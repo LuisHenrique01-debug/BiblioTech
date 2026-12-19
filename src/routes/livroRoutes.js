@@ -10,4 +10,4 @@ livroRoutes.delete('/:id', authMiddleware, livroController.deletar);
 livroRoutes.get('/', livroController.selecionar);
 livroRoutes.get('/:id',livroController.selecionarPorId);
 
-export default userRoutes;
+export default livroRoutes;

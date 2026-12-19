@@ -1,4 +1,4 @@
-class livro {
+class Livro {
 
     #id;
     #titulo;
@@ -7,7 +7,8 @@ class livro {
 
     constructor(titulo, isbn, ano_publicacao, id = null) {
         this.#id = id;
-        this.#titulo = isbn;
+        this.#titulo = titulo;
+        this.#isbn = isbn;
         this.#ano_publicacao = ano_publicacao;
     }
 
@@ -43,4 +44,4 @@ class livro {
 
 }
 
-export default livro;
+export default Livro;

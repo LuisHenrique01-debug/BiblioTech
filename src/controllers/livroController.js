@@ -1,6 +1,6 @@
 import livroService from "../services/livro.Service.js";
-import livroRepository from "../repositories/livroRepository.js";
-import livro from "../models/livro.js";
+
+
 
 const livroController = {
     selecionar: async (req, res) => {
@@ -14,7 +14,7 @@ const livroController = {
         }
         catch (error) {
         console.error(error);
-        res.satatus(500).json({
+        res.status(500).json({
             message: "Erro ao recuperar usuários",
             error: error.message
              });
@@ -34,7 +34,7 @@ const livroController = {
 
             res.status(200).json({
                 message: "Livro recuperado com sucesso",
-                data: usuario
+                data: livro
             });
         }
         catch (error) {
@@ -102,7 +102,7 @@ const livroController = {
         const livroId = Number(req.params.id);
         const { titulo, isbn, ano_publicacao } = req.body;
 
-        const livro = new Livro(titulo, isbn, ano_publicacao, livroId);
+        const livro = new livro(titulo, isbn, ano_publicacao, livroId);
 
         try {
             // validação simples para garantir que name e email não estejam vazios
