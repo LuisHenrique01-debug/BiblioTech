@@ -20,6 +20,7 @@ const modules = {
 
 const state = { view: 'inicio', records: {}, search: '', formKey: null, token: localStorage.getItem('bibliotech-token'), userName: localStorage.getItem('bibliotech-user') || '' };
 const $ = (selector) => document.querySelector(selector);
+const API_BASE_URL = String(window.BIBLIOTECH_CONFIG?.apiUrl || '').replace(/\/+$/, '');
 const content = $('#page-content');
 const heading = $('#page-heading');
 const recordDialog = $('#record-dialog');
@@ -50,7 +51,7 @@ function explainError(raw) {
     if (/cannot be null|doesn't have a default value/i.test(text)) return 'Falta preencher um campo obrigatório.';
     if (/foreign key constraint|Cannot add or update a child row/i.test(text)) return 'O livro ou o leitor informado não existe.';
     if (/Cannot delete or update a parent row/i.test(text)) return 'Não é possível excluir: há registros ligados a este item.';
-    if (/ECONNREFUSED/i.test(text)) return 'Sem conexão com o banco de dados.';
+    if (/ECONNREFUSED|ETIMEDOUT|ENOTFOUND/i.test(text)) return 'O servidor não conseguiu conectar no banco de dados.';
     return text;
 }
 
@@ -83,8 +84,11 @@ async function api(path, options = {}) {
     if (options.body) headers['Content-Type'] = 'application/json';
     if (state.token) headers.Authorization = `Bearer ${state.token}`;
     let response;
-    try { response = await fetch(path, { ...options, headers }); }
-    catch { raise('Sem conexão', 'O servidor não respondeu. Confira se o sistema está em execução.'); }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try { response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers, signal: controller.signal }); }
+    catch { raise('Sem conexão', 'O servidor não respondeu. Confira se o sistema e o banco estão no ar.'); }
+    finally { clearTimeout(timer); }
     let result;
     try { result = await response.json(); }
     catch { raise('Resposta inválida', 'O servidor devolveu um formato que o sistema não conseguiu ler.'); }
