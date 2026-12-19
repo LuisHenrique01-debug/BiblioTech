@@ -2,12 +2,12 @@ import pool from '../configs/Database.js';
 
 const userRepository = {
     selecionar: async () => {
-        const sql = 'SELECT id, name, email, password FROM users ORDER BY id DESC;';
+        const sql = 'SELECT id, name, email FROM users ORDER BY id DESC;';
         const rows = await pool.execute(sql);
         return rows[0];
     },
     selecionarPorId: async (userId) => {
-        const sql = 'SELECT id, name, email, password FROM users WHERE id = ?;';
+        const sql = 'SELECT id, name, email FROM users WHERE id = ?;';
         const rows = await pool.execute(sql, [userId]);
         return rows[0];
     },
