@@ -1,12 +1,15 @@
 import Emprestimo from '../models/emprestimo.js';
 import emprestimoService from '../services/emprestimoService.js';
 
+const formatoData = /^\d{4}-\d{2}-\d{2}$/;
+const mensagemCamposInvalidos = 'Data de devolução inválida, IDs devem ser números positivos e multa deve ser não negativa ou null';
+
 const validarData = (valor) => {
-    if (typeof valor !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+    if (typeof valor !== 'string' || !formatoData.test(valor)) {
         return false;
     }
 
-    const data = new Date(`${valor}T00:00:00.000Z`);
+    const data = new Date(valor);
     return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor;
 };
 
@@ -23,12 +26,14 @@ const emprestimoController = {
     selecionar: async (req, res) => {
         try {
             const resultado = await emprestimoService.recuperarEmprestimos();
+
             return res.status(200).json({
                 message: 'Empréstimos recuperados com sucesso',
                 data: resultado
             });
         } catch (error) {
             console.error(error);
+
             return res.status(500).json({
                 message: 'Erro ao recuperar empréstimos',
                 error: error.message
@@ -43,6 +48,7 @@ const emprestimoController = {
 
         try {
             const emprestimo = await emprestimoService.recuperarEmprestimoPorId(id);
+
             if (!emprestimo) {
                 return res.status(404).json({ message: 'Empréstimo não encontrado' });
             }
@@ -53,6 +59,7 @@ const emprestimoController = {
             });
         } catch (error) {
             console.error(error);
+
             return res.status(500).json({
                 message: 'Erro ao recuperar empréstimo',
                 error: error.message
@@ -68,13 +75,10 @@ const emprestimoController = {
         } = req.body || {};
 
         if (!validarCampos({ dt_devolucao, id_livro, id_cliente, multa })) {
-            return res.status(400).json({
-                message: 'Data de devolução, ID do livro e ID do cliente são obrigatórios; multa deve ser um valor não negativo ou null'
-            });
+            return res.status(400).json({ message: mensagemCamposInvalidos });
         }
 
         const emprestimo = new Emprestimo(
-            null,
             dt_devolucao,
             id_livro,
             id_cliente,
@@ -83,12 +87,14 @@ const emprestimoController = {
 
         try {
             const resultado = await emprestimoService.criarEmprestimo(emprestimo);
+
             return res.status(201).json({
                 message: 'Empréstimo criado com sucesso',
                 data: { id: resultado.insertId }
             });
         } catch (error) {
             console.error(error);
+
             return res.status(500).json({
                 message: 'Erro ao criar empréstimo',
                 error: error.message
@@ -109,21 +115,20 @@ const emprestimoController = {
         }
 
         if (!validarCampos({ dt_devolucao, id_livro, id_cliente, multa })) {
-            return res.status(400).json({
-                message: 'Data de devolução, ID do livro e ID do cliente são obrigatórios; multa deve ser um valor não negativo ou null'
-            });
+            return res.status(400).json({ message: mensagemCamposInvalidos });
         }
 
         const emprestimo = new Emprestimo(
-            id,
             dt_devolucao,
             id_livro,
             id_cliente,
-            multa
+            multa,
+            id
         );
 
         try {
             const resultado = await emprestimoService.atualizarEmprestimo(emprestimo);
+
             if (resultado.affectedRows === 0) {
                 return res.status(404).json({ message: 'Empréstimo não encontrado' });
             }
@@ -133,6 +138,7 @@ const emprestimoController = {
             });
         } catch (error) {
             console.error(error);
+
             return res.status(500).json({
                 message: 'Erro ao atualizar empréstimo',
                 error: error.message
@@ -147,6 +153,7 @@ const emprestimoController = {
 
         try {
             const resultado = await emprestimoService.removerEmprestimo(id);
+
             if (resultado.affectedRows === 0) {
                 return res.status(404).json({ message: 'Empréstimo não encontrado' });
             }
@@ -156,6 +163,7 @@ const emprestimoController = {
             });
         } catch (error) {
             console.error(error);
+
             return res.status(500).json({
                 message: 'Erro ao remover empréstimo',
                 error: error.message

@@ -5,7 +5,7 @@ class Emprestimo {
     #id_cliente;
     #multa;
 
-    constructor(id, dt_devolucao, id_livro, id_cliente, multa = null) {
+    constructor(dt_devolucao, id_livro, id_cliente, multa = null, id = null) {
         this.#id = id;
         this.#dt_devolucao = dt_devolucao;
         this.#id_livro = id_livro;
