@@ -20,6 +20,9 @@ const autorController = {
     },
     selecionarPorId: async (req, res) => {
         const autorId = Number(req.params.id);
+        if (!Number.isInteger(autorId) || autorId <= 0) {
+            return res.status(400).json({ message: "ID inválido" });
+        }
 
         try {
             const autor = await autorService.recuperarAutorPorId(autorId);
@@ -45,15 +48,18 @@ const autorController = {
     },
     deletar: async (req, res) => {
         const autorId = Number(req.params.id);
+        if (!Number.isInteger(autorId) || autorId <= 0) {
+            return res.status(400).json({ message: "ID inválido" });
+        }
 
         try {
             const resultado = await autorService.removerAutor(autorId);
 
             if(resultado.affectedRows === 0) {
-                throw new Error("Autor não encontrado");
+                return res.status(404).json({ message: "Autor não encontrado" });
             }
 
-            res.status(200).json({
+            return res.status(200).json({
                 message: "Autor removido com sucesso"
             });
         } catch (error) {
@@ -65,21 +71,31 @@ const autorController = {
         }
     },
     criar: async (req, res) => {
-        const { nome, sexo, genero_textual } = req.body;
+        const { nome, sexo, genero_textual } = req.body || {};
+        if (
+            typeof nome !== "string" ||
+            typeof sexo !== "string" ||
+            typeof genero_textual !== "string" ||
+            !nome.trim() ||
+            !sexo.trim() ||
+            !genero_textual.trim()
+        ) {
+            return res.status(400).json({
+                message: "Nome, sexo e gênero textual são obrigatórios"
+            });
+        }
 
-        const autor = new Autor(null, nome, sexo, genero_textual);
+        const autor = new Autor(
+            null,
+            nome.trim(),
+            sexo.trim(),
+            genero_textual.trim()
+        );
 
         try {
-            // validação simples para garantir que name e email não estejam vazios
-            if (nome.trim() === "" || sexo.trim() === "" || genero_textual.trim() === "") {
-                return res.status(400).json({
-                    message: "Nome, sexo e gênero textual são obrigatórios"
-                });
-            }
-
             const resultado = await autorService.criarAutor(autor);
 
-            res.status(201).json({
+            return res.status(201).json({
                 message: "Autor criado com sucesso",
                 data: {
                     id: resultado.insertId
@@ -96,25 +112,39 @@ const autorController = {
     },
     atualizar: async (req, res) => {
         const autorId = Number(req.params.id);
-        const { nome, sexo, genero_textual } = req.body;
+        if (!Number.isInteger(autorId) || autorId <= 0) {
+            return res.status(400).json({ message: "ID inválido" });
+        }
 
-        const autor = new Autor(nome, sexo, genero_textual, autorId);
+        const { nome, sexo, genero_textual } = req.body || {};
+        if (
+            typeof nome !== "string" ||
+            typeof sexo !== "string" ||
+            typeof genero_textual !== "string" ||
+            !nome.trim() ||
+            !sexo.trim() ||
+            !genero_textual.trim()
+        ) {
+            return res.status(400).json({
+                message: "Nome, sexo e gênero textual são obrigatórios"
+            });
+        }
+
+        const autor = new Autor(
+            autorId,
+            nome.trim(),
+            sexo.trim(),
+            genero_textual.trim()
+        );
 
         try {
-            // validação simples para garantir que name e email não estejam vazios
-            if (nome.trim() === "" || sexo.trim() === "" || genero_textual.trim() === "") {
-                return res.status(400).json({
-                    message: "Nome, sexo e gênero textual são obrigatórios"
-                });
-            }
-
             const resultado = await autorService.atualizarAutor(autor);
 
             if (resultado.affectedRows === 0) {
-                throw new Error("Autor não encontrado");
+                return res.status(404).json({ message: "Autor não encontrado" });
             }
 
-            res.status(200).json({
+            return res.status(200).json({
                 message: "Autor atualizado com sucesso"
             });
         } catch (error) {

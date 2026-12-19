@@ -15,3 +15,11 @@ CREATE TABLE IF NOT EXISTS clientes (
     codigo VARCHAR(50) NOT NULL,
     telefone VARCHAR(30) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS emprestimo (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    dt_devolucao DATE NOT NULL,
+    id_livro INT NOT NULL,
+    id_cliente INT NOT NULL,
+    multa DECIMAL(10, 2) NULL
+);

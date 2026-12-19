@@ -1,4 +1,5 @@
 import livroService from "../services/livro.Service.js";
+import Livro from "../models/livro.js";
 
 
 
@@ -22,6 +23,9 @@ const livroController = {
     },
     selecionarPorId: async (req, res) => {
         const livroId = Number(req.params.id);
+        if (!Number.isInteger(livroId) || livroId <= 0) {
+            return res.status(400).json({ message: "ID inválido" });
+        }
 
         try {
             const livro = await livroService.recuperarLivroPorId(livroId);
@@ -48,15 +52,18 @@ const livroController = {
 
     deletar: async (req, res) => {
         const livroId = Number(req.params.id);
+        if (!Number.isInteger(livroId) || livroId <= 0) {
+            return res.status(400).json({ message: "ID inválido" });
+        }
 
         try {
             const resultado = await livroService.removerLivro(livroId);
 
             if(resultado.affectedRows === 0) {
-                throw new Error("Livro não encontrado");
+                return res.status(404).json({ message: "Livro não encontrado" });
             }
 
-            res.status(200).json({
+            return res.status(200).json({
                 message: "Livro removido com sucesso"
             });
         } catch (error) {
@@ -69,21 +76,30 @@ const livroController = {
     },
 
     criar: async (req, res) => {
-        const { titulo , isbn , ano_publicacao } = req.body;
+        const { titulo, isbn, ano_publicacao } = req.body || {};
+        if (
+            typeof titulo !== "string" ||
+            typeof isbn !== "string" ||
+            typeof ano_publicacao !== "string" ||
+            !titulo.trim() ||
+            !isbn.trim() ||
+            !ano_publicacao.trim()
+        ) {
+            return res.status(400).json({
+                message: "Título, ISBN e ano de publicação são obrigatórios"
+            });
+        }
 
-        const livro = new Livro(titulo, isbn , ano_publicacao,);
+        const livro = new Livro(
+            titulo.trim(),
+            isbn.trim(),
+            ano_publicacao.trim()
+        );
 
         try {
-            // validação simples para garantir que name e email não estejam vazios
-            if (titulo.trim() === "" || isbn.trim() === "" || ano_publicacao.trim() === "") {
-                return res.status(400).json({
-                    message: "Titulo, ISBN e ano de publicação são obrigatórios"
-                });
-            }
-
             const resultado = await livroService.criarLivro(livro);
 
-            res.status(201).json({
+            return res.status(201).json({
                 message: "Livro criado com sucesso",
                 data: {
                     id: resultado.insertId
@@ -100,25 +116,39 @@ const livroController = {
     },
     atualizar: async (req, res) => {
         const livroId = Number(req.params.id);
-        const { titulo, isbn, ano_publicacao } = req.body;
+        if (!Number.isInteger(livroId) || livroId <= 0) {
+            return res.status(400).json({ message: "ID inválido" });
+        }
 
-        const livro = new livro(titulo, isbn, ano_publicacao, livroId);
+        const { titulo, isbn, ano_publicacao } = req.body || {};
+        if (
+            typeof titulo !== "string" ||
+            typeof isbn !== "string" ||
+            typeof ano_publicacao !== "string" ||
+            !titulo.trim() ||
+            !isbn.trim() ||
+            !ano_publicacao.trim()
+        ) {
+            return res.status(400).json({
+                message: "Título, ISBN e ano de publicação são obrigatórios"
+            });
+        }
+
+        const livro = new Livro(
+            titulo.trim(),
+            isbn.trim(),
+            ano_publicacao.trim(),
+            livroId
+        );
 
         try {
-            // validação simples para garantir que name e email não estejam vazios
-            if (titulo.trim() === "" || isbn.trim() === "" || ano_publicacao.trim() === "") {
-                return res.status(400).json({
-                    message: "Titulo, ISBN e ano de publicação são obrigatórios"
-                });
-            }
-
             const resultado = await livroService.atualizarLivro(livro);
 
             if (resultado.affectedRows === 0) {
-                throw new Error("Livro não encontrado");
+                return res.status(404).json({ message: "Livro não encontrado" });
             }
 
-            res.status(200).json({
+            return res.status(200).json({
                 message: "Livro atualizado com sucesso"
             });
         } catch (error) {
