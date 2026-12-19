@@ -23,3 +23,5 @@ CREATE TABLE IF NOT EXISTS emprestimo (
     id_cliente INT NOT NULL,
     multa DECIMAL(10, 2) NULL
 );
+
+ALTER TABLE livro MODIFY isbn VARCHAR(32) NOT NULL;

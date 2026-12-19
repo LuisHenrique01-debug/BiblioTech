@@ -10,155 +10,92 @@ const icons = {
 };
 
 const modules = {
-    livros: {
-        title: 'Livros', singular: 'livro', endpoint: '/livro', id: 'id',
-        columns: [
-            { key: 'titulo', label: 'Título', type: 'primary' },
-            { key: 'isbn', label: 'ISBN' },
-            { key: 'ano_publicacao', label: 'Ano', type: 'year' }
-        ],
-        fields: [
-            { name: 'titulo', label: 'Título', required: true, full: true },
-            { name: 'isbn', label: 'ISBN', required: true },
-            { name: 'ano_publicacao', label: 'Ano', required: true }
-        ]
-    },
-    emprestimos: {
-        title: 'Empréstimos', singular: 'empréstimo', endpoint: '/emprestimos', id: 'id',
-        columns: [
-            { key: 'id_livro', label: 'Livro', type: 'book' },
-            { key: 'id_cliente', label: 'Leitor', type: 'client' },
-            { key: 'dt_devolucao', label: 'Devolução', type: 'date' },
-            { key: 'multa', label: 'Multa', type: 'currency' },
-            { key: 'status', label: 'Status', type: 'status' }
-        ],
-        fields: [
-            { name: 'id_livro', label: 'Livro', type: 'select', source: 'livros', required: true },
-            { name: 'id_cliente', label: 'Leitor', type: 'select', source: 'clientes', required: true },
-            { name: 'dt_devolucao', label: 'Devolução', type: 'date', required: true },
-            { name: 'multa', label: 'Multa', type: 'number', min: 0, step: '0.01' }
-        ]
-    },
-    clientes: {
-        title: 'Leitores', singular: 'leitor', endpoint: '/clientes', id: 'ID',
-        columns: [
-            { key: 'nome', label: 'Nome', type: 'primary' },
-            { key: 'codigo', label: 'Matrícula' },
-            { key: 'telefone', label: 'Telefone' }
-        ],
-        fields: [
-            { name: 'nome', label: 'Nome', required: true, full: true },
-            { name: 'codigo', label: 'Matrícula', required: true },
-            { name: 'telefone', label: 'Telefone', type: 'tel', required: true }
-        ]
-    },
-    autores: {
-        title: 'Autores', singular: 'autor', endpoint: '/autor', id: 'id',
-        columns: [
-            { key: 'nome', label: 'Nome', type: 'primary' },
-            { key: 'sexo', label: 'Sexo' },
-            { key: 'genero_textual', label: 'Gênero' }
-        ],
-        fields: [
-            { name: 'nome', label: 'Nome', required: true, full: true },
-            { name: 'sexo', label: 'Sexo', required: true },
-            { name: 'genero_textual', label: 'Gênero', required: true }
-        ]
-    },
-    editoras: {
-        title: 'Editoras', singular: 'editora', endpoint: '/editoras', id: 'ID',
-        columns: [
-            { key: 'nome', label: 'Nome', type: 'primary' },
-            { key: 'cnpj', label: 'CNPJ' },
-            { key: 'localidade', label: 'Localidade' }
-        ],
-        fields: [
-            { name: 'nome', label: 'Nome', required: true, full: true },
-            { name: 'cnpj', label: 'CNPJ', required: true },
-            { name: 'localidade', label: 'Localidade', required: true }
-        ]
-    },
-    usuarios: {
-        title: 'Usuários', singular: 'usuário', endpoint: '/users', id: 'id',
-        columns: [
-            { key: 'name', label: 'Nome', type: 'primary' },
-            { key: 'email', label: 'E-mail' }
-        ],
-        fields: [
-            { name: 'name', label: 'Nome', required: true, full: true },
-            { name: 'email', label: 'E-mail', type: 'email', required: true },
-            { name: 'password', label: 'Senha', type: 'password', required: true }
-        ]
-    }
+    livros: { title: 'Livros', singular: 'livro', endpoint: '/livro', id: 'id', columns: [{ key: 'titulo', label: 'Título', type: 'primary' }, { key: 'isbn', label: 'ISBN' }, { key: 'ano_publicacao', label: 'Ano', type: 'year' }], fields: [{ name: 'titulo', label: 'Título', required: true, full: true }, { name: 'isbn', label: 'ISBN', required: true }, { name: 'ano_publicacao', label: 'Ano', required: true }] },
+    emprestimos: { title: 'Empréstimos', singular: 'empréstimo', endpoint: '/emprestimos', id: 'id', columns: [{ key: 'id_livro', label: 'Livro', type: 'book' }, { key: 'id_cliente', label: 'Leitor', type: 'client' }, { key: 'dt_devolucao', label: 'Devolução', type: 'date' }, { key: 'multa', label: 'Multa', type: 'currency' }, { key: 'status', label: 'Status', type: 'status' }], fields: [{ name: 'id_livro', label: 'Livro', type: 'select', source: 'livros', required: true }, { name: 'id_cliente', label: 'Leitor', type: 'select', source: 'clientes', required: true }, { name: 'dt_devolucao', label: 'Devolução', type: 'date', required: true }, { name: 'multa', label: 'Multa', type: 'number', min: 0, step: '0.01' }] },
+    clientes: { title: 'Leitores', singular: 'leitor', endpoint: '/clientes', id: 'ID', columns: [{ key: 'nome', label: 'Nome', type: 'primary' }, { key: 'codigo', label: 'Matrícula' }, { key: 'telefone', label: 'Telefone' }], fields: [{ name: 'nome', label: 'Nome', required: true, full: true }, { name: 'codigo', label: 'Matrícula', required: true }, { name: 'telefone', label: 'Telefone', type: 'tel', required: true }] },
+    autores: { title: 'Autores', singular: 'autor', endpoint: '/autor', id: 'id', columns: [{ key: 'nome', label: 'Nome', type: 'primary' }, { key: 'sexo', label: 'Sexo' }, { key: 'genero_textual', label: 'Gênero' }], fields: [{ name: 'nome', label: 'Nome', required: true, full: true }, { name: 'sexo', label: 'Sexo', required: true }, { name: 'genero_textual', label: 'Gênero', required: true }] },
+    editoras: { title: 'Editoras', singular: 'editora', endpoint: '/editoras', id: 'ID', columns: [{ key: 'nome', label: 'Nome', type: 'primary' }, { key: 'cnpj', label: 'CNPJ' }, { key: 'localidade', label: 'Localidade' }], fields: [{ name: 'nome', label: 'Nome', required: true, full: true }, { name: 'cnpj', label: 'CNPJ', required: true }, { name: 'localidade', label: 'Localidade', required: true }] },
+    usuarios: { title: 'Usuários', singular: 'usuário', endpoint: '/users', id: 'id', columns: [{ key: 'name', label: 'Nome', type: 'primary' }, { key: 'email', label: 'E-mail' }], fields: [{ name: 'name', label: 'Nome', required: true, full: true }, { name: 'email', label: 'E-mail', type: 'email', required: true }, { name: 'password', label: 'Senha', type: 'password', required: true }] }
 };
 
-const state = {
-    view: 'inicio',
-    records: {},
-    search: '',
-    formKey: null,
-    token: localStorage.getItem('bibliotech-token'),
-    userName: localStorage.getItem('bibliotech-user') || ''
-};
-
-const content = document.querySelector('#page-content');
-const heading = document.querySelector('#page-heading');
-const recordDialog = document.querySelector('#record-dialog');
-const authDialog = document.querySelector('#auth-dialog');
-const initialLoaderStarted = performance.now();
+const state = { view: 'inicio', records: {}, search: '', formKey: null, token: localStorage.getItem('bibliotech-token'), userName: localStorage.getItem('bibliotech-user') || '' };
+const $ = (selector) => document.querySelector(selector);
+const content = $('#page-content');
+const heading = $('#page-heading');
+const recordDialog = $('#record-dialog');
+const authDialog = $('#auth-dialog');
+const errorDialog = $('#error-dialog');
+const loaderStarted = performance.now();
 let editingId = null;
-let initialLoaderDismissed = false;
+let loaderDone = false;
 
 const icon = (name) => `<span class="icon" aria-hidden="true">${icons[name]}</span>`;
-const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-}[char]));
+const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const idOf = (key, record) => record?.[modules[key].id] ?? record?.id ?? record?.ID;
-const todayISO = () => {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-};
 const dateOnly = (value) => String(value || '').slice(0, 10);
+const todayISO = () => { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; };
+const fieldLabels = { isbn: 'ISBN', titulo: 'título', ano_publicacao: 'ano', nome: 'nome', email: 'e-mail', password: 'senha', cnpj: 'CNPJ', telefone: 'telefone', codigo: 'matrícula' };
 
-function toast(message, error = false) {
-    const item = document.createElement('div');
-    item.className = `toast${error ? ' error' : ''}`;
-    item.textContent = message;
-    document.querySelector('#toasts').append(item);
-    window.setTimeout(() => item.remove(), 3200);
+function toast(message) {
+    const item = Object.assign(document.createElement('div'), { className: 'toast', textContent: message });
+    $('#toasts').append(item);
+    setTimeout(() => item.remove(), 3200);
 }
 
-function dismissInitialLoader() {
-    if (initialLoaderDismissed) return;
-    initialLoaderDismissed = true;
-    const remaining = Math.max(0, 900 - (performance.now() - initialLoaderStarted));
-    window.setTimeout(() => document.querySelector('#initial-loader').classList.add('is-hidden'), remaining);
+function explainError(raw) {
+    const text = String(raw || '').replace(/^Erro ao [^:]+:\s*/i, '').trim();
+    const tooLong = text.match(/Data too long for column '([^']+)'/i);
+    if (tooLong) return `O campo ${fieldLabels[tooLong[1]] || tooLong[1]} passou do tamanho permitido.`;
+    if (/Duplicate entry/i.test(text)) return 'Já existe um registro com esses dados.';
+    if (/cannot be null|doesn't have a default value/i.test(text)) return 'Falta preencher um campo obrigatório.';
+    if (/foreign key constraint|Cannot add or update a child row/i.test(text)) return 'O livro ou o leitor informado não existe.';
+    if (/Cannot delete or update a parent row/i.test(text)) return 'Não é possível excluir: há registros ligados a este item.';
+    if (/ECONNREFUSED/i.test(text)) return 'Sem conexão com o banco de dados.';
+    return text;
+}
+
+function showError(title, detail = '') {
+    $('#error-title').textContent = title || 'Erro';
+    $('#error-detail').textContent = detail;
+    $('#error-detail').hidden = !detail;
+    if (!errorDialog.open) errorDialog.showModal();
+}
+
+function fail(error, fallback = 'Não foi possível concluir.') {
+    showError(error?.title || fallback, error?.detail && error.detail !== error.title ? error.detail : '');
+}
+
+function raise(title, detail = '') {
+    const error = new Error(title);
+    error.title = title;
+    error.detail = detail;
+    throw error;
+}
+
+function dismissLoader() {
+    if (loaderDone) return;
+    loaderDone = true;
+    setTimeout(() => $('#initial-loader').classList.add('is-hidden'), Math.max(0, 900 - (performance.now() - loaderStarted)));
 }
 
 async function api(path, options = {}) {
     const headers = { ...(options.headers || {}) };
     if (options.body) headers['Content-Type'] = 'application/json';
     if (state.token) headers.Authorization = `Bearer ${state.token}`;
-
     let response;
-    try {
-        response = await fetch(path, { ...options, headers });
-    } catch {
-        throw new Error('Sem conexão com o servidor.');
-    }
-
+    try { response = await fetch(path, { ...options, headers }); }
+    catch { raise('Sem conexão', 'O servidor não respondeu. Confira se o sistema está em execução.'); }
     let result;
-    try {
-        result = await response.json();
-    } catch {
-        throw new Error('Resposta inválida do servidor.');
-    }
+    try { result = await response.json(); }
+    catch { raise('Resposta inválida', 'O servidor devolveu um formato que o sistema não conseguiu ler.'); }
     if (!response.ok) {
         if (response.status === 401 && state.token) {
             signOut(false);
-            toast('Sessão expirada.', true);
+            raise('Sessão expirada', 'Entre novamente para continuar.');
         }
-        throw new Error(result.message || 'Não foi possível concluir.');
+        const title = path === '/auth/login' ? 'Não foi possível entrar' : (result.message || 'Não foi possível concluir.');
+        const detail = path === '/auth/login' ? (result.message || 'E-mail ou senha inválidos.') : explainError(result.error || result.errorMessage || '');
+        raise(title, detail);
     }
     return result;
 }
@@ -182,10 +119,6 @@ function loanStatus(loan) {
     return { label: 'Ativo', tone: '' };
 }
 
-function overdueLoans() {
-    return (state.records.emprestimos || []).filter((loan) => loanStatus(loan).tone === 'late' || loanStatus(loan).tone === 'warm');
-}
-
 function updateCounts() {
     Object.keys(modules).forEach((key) => {
         const element = document.querySelector(`[data-count="${key}"]`);
@@ -195,30 +128,23 @@ function updateCounts() {
 
 function updateUser() {
     const active = Boolean(state.token);
-    document.querySelector('#user-name').textContent = state.userName || (active ? 'Equipe' : 'Visitante');
-    document.querySelector('#avatar').textContent = (state.userName || 'B').trim().charAt(0).toUpperCase();
-    document.querySelector('#login-label').textContent = active ? 'Sair' : 'Entrar';
-    document.querySelector('#top-login').classList.toggle('signed-in', active);
-    document.querySelector('#user-action').classList.toggle('signed-in', active);
-}
-
-function headingHTML(view) {
-    if (view === 'inicio') return '';
-    const module = modules[view];
-    return `<h1>${escapeHTML(module.title)}</h1><button class="btn btn-coffee" id="new-record">${icon('plus')} Novo</button>`;
+    $('#user-name').textContent = state.userName || (active ? 'Equipe' : 'Visitante');
+    $('#avatar').textContent = (state.userName || 'B').trim().charAt(0).toUpperCase();
+    $('#login-label').textContent = active ? 'Sair' : 'Entrar';
+    $('#top-login').classList.toggle('signed-in', active);
+    $('#user-action').classList.toggle('signed-in', active);
 }
 
 function navigate(view) {
     state.view = view;
     state.search = '';
     document.querySelectorAll('.nav-link').forEach((button) => button.classList.toggle('active', button.dataset.view === view));
-    document.querySelector('#sidebar').classList.remove('open');
+    $('#sidebar').classList.remove('open');
     render();
 }
 
 async function fetchRecords(key) {
-    const result = await api(modules[key].endpoint);
-    state.records[key] = unwrap(result);
+    state.records[key] = unwrap(await api(modules[key].endpoint));
     updateCounts();
     return state.records[key];
 }
@@ -228,28 +154,22 @@ async function loadView(key) {
         await fetchRecords(key);
         if (state.view === key) renderTable(key);
         else if (state.view === 'inicio') await renderDashboard();
-        return true;
     } catch (error) {
-        content.innerHTML = `<div class="error-panel">${escapeHTML(error.message)}</div><button class="btn btn-quiet" id="retry">Tentar de novo</button>`;
-        content.querySelector('#retry').addEventListener('click', () => loadView(key));
-        return false;
+        fail(error, `Não foi possível carregar ${modules[key].title.toLowerCase()}.`);
+        content.innerHTML = `<div class="error-panel">${escapeHTML(error.detail || error.message)}</div><button class="btn btn-quiet" id="retry">Tentar de novo</button>`;
+        $('#retry').onclick = () => loadView(key);
     }
 }
 
 async function render() {
     const view = state.view;
-    document.querySelector('#page-title').textContent = view === 'inicio' ? 'Painel' : modules[view].title;
-    heading.innerHTML = headingHTML(view);
+    $('#page-title').textContent = view === 'inicio' ? 'Painel' : modules[view].title;
+    heading.innerHTML = view === 'inicio' ? '' : `<h1>${escapeHTML(modules[view].title)}</h1><button class="btn btn-coffee" id="new-record">${icon('plus')} Novo</button>`;
     heading.querySelector('#new-record')?.addEventListener('click', () => openForm(view));
-
-    if (view === 'inicio') {
-        await renderDashboard();
-        return;
-    }
+    if (view === 'inicio') return renderDashboard();
     if (!state.records[view]) {
         content.innerHTML = `<div class="loading">${icon('book')} Carregando</div>`;
-        await loadView(view);
-        return;
+        return loadView(view);
     }
     renderTable(view);
 }
@@ -263,112 +183,55 @@ function relatedName(type, id) {
 async function renderDashboard() {
     content.innerHTML = `<div class="loading">${icon('book')} Carregando</div>`;
     const keys = Object.keys(modules);
-    const results = await Promise.all(keys.map(async (key) => {
-        try {
-            await fetchRecords(key);
-            return true;
-        } catch {
-            return false;
-        }
-    }));
-    if (state.view !== 'inicio') {
-        dismissInitialLoader();
-        return;
-    }
+    const results = await Promise.all(keys.map((key) => fetchRecords(key).then(() => true).catch(() => false)));
+    if (state.view !== 'inicio') return dismissLoader();
     if (results.every((ok) => !ok)) {
+        showError('Não foi possível carregar o painel', 'Nenhum módulo respondeu. Confira a conexão e tente de novo.');
         content.innerHTML = '<div class="error-panel">Não foi possível carregar o painel.</div><button class="btn btn-quiet" id="retry-dashboard">Tentar de novo</button>';
-        content.querySelector('#retry-dashboard').addEventListener('click', renderDashboard);
-        dismissInitialLoader();
-        return;
+        $('#retry-dashboard').onclick = renderDashboard;
+        return dismissLoader();
     }
-
-    const late = overdueLoans();
-    const stats = [
-        ['livros', 'Livros', state.records.livros?.length ?? '–', 'book', ''],
-        ['emprestimos', 'Empréstimos', state.records.emprestimos?.length ?? '–', 'loan', ''],
-        ['clientes', 'Leitores', state.records.clientes?.length ?? '–', 'readers', ''],
-        ['emprestimos', 'Atrasados', late.length, 'alert', late.length ? 'alert' : '']
-    ].map(([view, label, value, iconName, tone]) => `
-        <button class="stat${tone ? ` ${tone}` : ''}" data-open="${view}">
-            <span class="stat-icon">${icon(iconName)}</span>
-            <span class="stat-value">${escapeHTML(value)}</span>
-            <span class="stat-label">${label}</span>
-        </button>
-    `).join('');
-
-    const loans = [...(state.records.emprestimos || [])].sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 6);
-    const rows = loans.map((loan) => {
+    const late = (state.records.emprestimos || []).filter((loan) => ['late', 'warm'].includes(loanStatus(loan).tone));
+    const stats = [['livros', 'Livros', state.records.livros?.length ?? '–', 'book', ''], ['emprestimos', 'Empréstimos', state.records.emprestimos?.length ?? '–', 'loan', ''], ['clientes', 'Leitores', state.records.clientes?.length ?? '–', 'readers', ''], ['emprestimos', 'Atrasados', late.length, 'alert', late.length ? 'alert' : '']].map(([view, label, value, iconName, tone]) => `<button class="stat${tone ? ` ${tone}` : ''}" data-open="${view}"><span class="stat-icon">${icon(iconName)}</span><span class="stat-value">${escapeHTML(value)}</span><span class="stat-label">${label}</span></button>`).join('');
+    const rows = [...(state.records.emprestimos || [])].sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 6).map((loan) => {
         const status = loanStatus(loan);
-        return `<tr>
-            <td><span class="main-cell">${escapeHTML(relatedName('book', loan.id_livro))}</span></td>
-            <td>${escapeHTML(relatedName('client', loan.id_cliente))}</td>
-            <td>${escapeHTML(formatDate(loan.dt_devolucao))}</td>
-            <td><span class="badge ${status.tone}">${status.label}</span></td>
-        </tr>`;
+        return `<tr><td><span class="main-cell">${escapeHTML(relatedName('book', loan.id_livro))}</span></td><td>${escapeHTML(relatedName('client', loan.id_cliente))}</td><td>${escapeHTML(formatDate(loan.dt_devolucao))}</td><td><span class="badge ${status.tone}">${status.label}</span></td></tr>`;
     }).join('') || '<tr><td class="empty" colspan="4">Nenhum empréstimo.</td></tr>';
-
-    content.innerHTML = `
-        <section class="stats">${stats}</section>
-        <div class="dashboard-grid">
-            <section class="panel">
-                <div class="panel-heading"><h2>Empréstimos</h2><button class="panel-link" data-open="emprestimos">Ver todos</button></div>
-                <div class="table-wrap"><table><thead><tr><th>Livro</th><th>Leitor</th><th>Devolução</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
-            </section>
-            <section class="panel">
-                <div class="panel-heading"><h2>Ações</h2></div>
-                <div class="quick-list">
-                    <button class="quick-link" data-create="emprestimos">${icon('loan')}<strong>Novo empréstimo</strong></button>
-                    <button class="quick-link" data-create="livros">${icon('book')}<strong>Novo livro</strong></button>
-                    <button class="quick-link" data-create="clientes">${icon('readers')}<strong>Novo leitor</strong></button>
-                </div>
-            </section>
-        </div>
-    `;
-
-    const failedKeys = keys.filter((key, index) => !results[index]);
-    if (failedKeys.length) {
-        const error = document.createElement('div');
-        error.className = 'error-panel';
-        error.textContent = `Falha ao carregar: ${failedKeys.map((key) => modules[key].title).join(', ')}.`;
-        content.prepend(error);
-    }
-    content.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => navigate(button.dataset.open)));
-    content.querySelectorAll('[data-create]').forEach((button) => button.addEventListener('click', () => openForm(button.dataset.create)));
-    dismissInitialLoader();
+    content.innerHTML = `<section class="stats">${stats}</section><div class="dashboard-grid"><section class="panel"><div class="panel-heading"><h2>Empréstimos</h2><button class="panel-link" data-open="emprestimos">Ver todos</button></div><div class="table-wrap"><table><thead><tr><th>Livro</th><th>Leitor</th><th>Devolução</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></section><section class="panel"><div class="panel-heading"><h2>Ações</h2></div><div class="quick-list"><button class="quick-link" data-create="emprestimos">${icon('loan')}<strong>Novo empréstimo</strong></button><button class="quick-link" data-create="livros">${icon('book')}<strong>Novo livro</strong></button><button class="quick-link" data-create="clientes">${icon('readers')}<strong>Novo leitor</strong></button></div></section></div>`;
+    const failed = keys.filter((key, index) => !results[index]);
+    if (failed.length) content.insertAdjacentHTML('afterbegin', `<div class="error-panel">Falha ao carregar: ${failed.map((key) => modules[key].title).join(', ')}.</div>`);
+    content.querySelectorAll('[data-open]').forEach((button) => button.onclick = () => navigate(button.dataset.open));
+    content.querySelectorAll('[data-create]').forEach((button) => button.onclick = () => openForm(button.dataset.create));
+    dismissLoader();
 }
 
 function formatDate(value) {
-    if (!value) return '—';
     const parts = dateOnly(value).split('-');
-    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : String(value);
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : (value || '—');
 }
 
 function formatYear(value) {
-    if (!value) return '—';
-    const year = String(value).slice(0, 4);
-    return /^\d{4}$/.test(year) ? year : String(value);
+    const year = String(value || '').slice(0, 4);
+    return /^\d{4}$/.test(year) ? year : (value || '—');
 }
 
-function cellHTML(key, record, column) {
+function cellHTML(record, column) {
     if (column.type === 'status') {
         const status = loanStatus(record);
         return `<span class="badge ${status.tone}">${status.label}</span>`;
     }
     const value = record[column.key];
-    if (value === null || value === undefined || value === '') return '—';
+    if (value == null || value === '') return '—';
     if (column.type === 'primary') return `<span class="main-cell">${escapeHTML(value)}</span>`;
     if (column.type === 'date') return escapeHTML(formatDate(value));
     if (column.type === 'year') return escapeHTML(formatYear(value));
     if (column.type === 'currency') return escapeHTML(Number(value) ? Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '—');
-    if (column.type === 'book' || column.type === 'client') {
-        return `<span class="main-cell">${escapeHTML(relatedName(column.type, value))}</span>`;
-    }
+    if (column.type === 'book' || column.type === 'client') return `<span class="main-cell">${escapeHTML(relatedName(column.type, value))}</span>`;
     return escapeHTML(value);
 }
 
 function searchableText(key, record) {
-    const module = modules[key];
-    return module.columns.map((column) => {
+    return modules[key].columns.map((column) => {
         if (column.type === 'book' || column.type === 'client') return relatedName(column.type, record[column.key]);
         if (column.type === 'status') return loanStatus(record).label;
         if (column.type === 'date') return formatDate(record[column.key]);
@@ -379,119 +242,88 @@ function searchableText(key, record) {
 function renderTable(key) {
     const module = modules[key];
     const records = state.records[key] || [];
-    const query = state.search.toLowerCase();
-    const visible = records.filter((record) => searchableText(key, record).includes(query));
-    const columns = module.columns.map((column) => `<th>${escapeHTML(column.label)}</th>`).join('');
+    const visible = records.filter((record) => searchableText(key, record).includes(state.search.toLowerCase()));
     const rows = visible.length ? visible.map((record) => {
         const id = idOf(key, record);
-        const actions = `<td><div class="actions">
-            <button class="action-button" data-action="edit" data-id="${escapeHTML(id)}" aria-label="Editar"${state.token ? '' : ' disabled'}>${icon('edit')}</button>
-            <button class="action-button danger" data-action="delete" data-id="${escapeHTML(id)}" aria-label="Excluir"${state.token ? '' : ' disabled'}>${icon('trash')}</button>
-        </div></td>`;
-        return `<tr>${module.columns.map((column) => `<td>${cellHTML(key, record, column)}</td>`).join('')}${actions}</tr>`;
+        return `<tr>${module.columns.map((column) => `<td>${cellHTML(record, column)}</td>`).join('')}<td><div class="actions"><button class="action-button" data-action="edit" data-id="${escapeHTML(id)}" aria-label="Editar"${state.token ? '' : ' disabled'}>${icon('edit')}</button><button class="action-button danger" data-action="delete" data-id="${escapeHTML(id)}" aria-label="Excluir"${state.token ? '' : ' disabled'}>${icon('trash')}</button></div></td></tr>`;
     }).join('') : `<tr><td class="empty" colspan="${module.columns.length + 1}">${records.length ? 'Nenhum resultado.' : 'Nenhum registro.'}</td></tr>`;
-
-    content.innerHTML = `
-        <div class="table-toolbar">
-            <label class="search">${icon('search')}<input id="search-input" type="search" placeholder="Buscar" value="${escapeHTML(state.search)}"></label>
-            <span class="result-count">${visible.length}</span>
-        </div>
-        <section class="panel record-panel"><div class="table-wrap"><table><thead><tr>${columns}<th></th></tr></thead><tbody>${rows}</tbody></table></div></section>
-    `;
-    content.querySelector('#search-input').addEventListener('input', (event) => {
+    content.innerHTML = `<div class="table-toolbar"><label class="search">${icon('search')}<input id="search-input" type="search" placeholder="Buscar" value="${escapeHTML(state.search)}"></label><span class="result-count">${visible.length}</span></div><section class="panel record-panel"><div class="table-wrap"><table><thead><tr>${module.columns.map((column) => `<th>${escapeHTML(column.label)}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    $('#search-input').oninput = (event) => {
         state.search = event.target.value;
         const position = event.target.selectionStart;
         renderTable(key);
-        const input = content.querySelector('#search-input');
-        input.focus();
-        input.setSelectionRange(position, position);
-    });
-    content.querySelectorAll('[data-action="edit"]').forEach((button) => button.addEventListener('click', () => {
+        $('#search-input').focus();
+        $('#search-input').setSelectionRange(position, position);
+    };
+    content.querySelectorAll('[data-action="edit"]').forEach((button) => button.onclick = () => {
         const record = records.find((item) => String(idOf(key, item)) === button.dataset.id);
         if (record) openForm(key, record);
-    }));
-    content.querySelectorAll('[data-action="delete"]').forEach((button) => button.addEventListener('click', () => removeRecord(key, button.dataset.id)));
+    });
+    content.querySelectorAll('[data-action="delete"]').forEach((button) => button.onclick = () => removeRecord(key, button.dataset.id));
 }
 
 function fieldHTML(field, record) {
     const value = record?.[field.name] ?? '';
-    const base = `name="${escapeHTML(field.name)}" id="input-${escapeHTML(field.name)}" ${field.required ? 'required' : ''} ${field.min !== undefined ? `min="${field.min}"` : ''} ${field.step ? `step="${escapeHTML(field.step)}"` : ''}`;
-    let input;
-    if (field.type === 'select') {
-        const options = state.records[field.source] || [];
-        input = `<select ${base}><option value="">Selecionar</option>${options.map((option) => {
-            const optionId = idOf(field.source, option);
-            return `<option value="${escapeHTML(optionId)}" ${String(optionId) === String(value) ? 'selected' : ''}>${escapeHTML(recordName(field.source, option))}</option>`;
-        }).join('')}</select>`;
-    } else {
-        const displayValue = field.type === 'date' ? dateOnly(value) : value;
-        input = `<input ${base} type="${escapeHTML(field.type || 'text')}" value="${escapeHTML(displayValue)}" ${field.type === 'password' ? 'autocomplete="new-password"' : ''}>`;
-    }
+    const base = `name="${escapeHTML(field.name)}" id="input-${escapeHTML(field.name)}" ${field.required ? 'required' : ''} ${field.min !== undefined ? `min="${field.min}"` : ''} ${field.step ? `step="${field.step}"` : ''}`;
+    const input = field.type === 'select'
+        ? `<select ${base}><option value="">Selecionar</option>${(state.records[field.source] || []).map((option) => `<option value="${escapeHTML(idOf(field.source, option))}" ${String(idOf(field.source, option)) === String(value) ? 'selected' : ''}>${escapeHTML(recordName(field.source, option))}</option>`).join('')}</select>`
+        : `<input ${base} type="${field.type || 'text'}" value="${escapeHTML(field.type === 'date' ? dateOnly(value) : value)}" ${field.type === 'password' ? 'autocomplete="new-password"' : ''}>`;
     return `<label class="field${field.full ? ' full' : ''}" for="input-${escapeHTML(field.name)}"><span>${escapeHTML(field.label)}</span>${input}</label>`;
 }
 
 async function openForm(key, record = null) {
     if (!state.token && (record || ['emprestimos', 'clientes', 'editoras'].includes(key))) {
         authDialog.showModal();
-        toast('Entre para continuar.', true);
-        return;
+        return showError('Login necessário', 'Entre para continuar.');
     }
     if (key === 'emprestimos') {
-        for (const source of ['livros', 'clientes']) {
-            if (!state.records[source]) {
-                try {
-                    await fetchRecords(source);
-                } catch (error) {
-                    toast(error.message, true);
-                    return;
-                }
-            }
+        try {
+            for (const source of ['livros', 'clientes']) if (!state.records[source]) await fetchRecords(source);
+        } catch (error) {
+            return fail(error, 'Não foi possível abrir o empréstimo.');
         }
-        if (!state.records.livros?.length || !state.records.clientes?.length) {
-            toast('Cadastre um livro e um leitor.', true);
-            return;
-        }
+        if (!state.records.livros?.length || !state.records.clientes?.length) return showError('Empréstimo indisponível', 'Cadastre um livro e um leitor antes.');
     }
     state.formKey = key;
     editingId = record ? idOf(key, record) : null;
-    document.querySelector('#form-title').textContent = record ? `Editar ${modules[key].singular}` : `Novo ${modules[key].singular}`;
-    document.querySelector('#form-fields').innerHTML = modules[key].fields.map((field) => fieldHTML(field, record)).join('');
-    if (key === 'usuarios' && record) document.querySelector('#input-password').placeholder = 'Nova senha';
-    document.querySelector('#save-button').textContent = 'Salvar';
+    $('#form-title').textContent = record ? `Editar ${modules[key].singular}` : `Novo ${modules[key].singular}`;
+    $('#form-fields').innerHTML = modules[key].fields.map((field) => fieldHTML(field, record)).join('');
+    if (key === 'usuarios' && record) $('#input-password').placeholder = 'Nova senha';
     recordDialog.showModal();
 }
 
 function formValues(form, key) {
-    const values = Object.fromEntries(new FormData(form).entries());
+    const values = Object.fromEntries(new FormData(form));
     if (key === 'emprestimos') {
         values.id_livro = Number(values.id_livro);
         values.id_cliente = Number(values.id_cliente);
         values.multa = values.multa === '' ? null : Number(values.multa);
+    }
+    if (key === 'livros') {
+        const year = String(values.ano_publicacao || '').slice(0, 4);
+        if (/^\d{4}$/.test(year)) values.ano_publicacao = `${year}-01-01`;
     }
     return values;
 }
 
 async function saveRecord(event) {
     event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
+    if (!event.currentTarget.reportValidity()) return;
     const key = state.formKey || state.view;
     const module = modules[key];
-    if (!module) return;
-    const button = document.querySelector('#save-button');
+    const button = $('#save-button');
     button.disabled = true;
     button.textContent = 'Salvando';
     try {
         const editing = editingId !== null;
-        const path = editing ? `${module.endpoint}/${encodeURIComponent(editingId)}` : module.endpoint;
-        const response = await api(path, { method: editing ? 'PUT' : 'POST', body: JSON.stringify(formValues(form, key)) });
+        const response = await api(editing ? `${module.endpoint}/${editingId}` : module.endpoint, { method: editing ? 'PUT' : 'POST', body: JSON.stringify(formValues(event.currentTarget, key)) });
         recordDialog.close();
         toast(response.message || 'Salvo.');
         state.records[key] = null;
         if (state.view === 'inicio') await renderDashboard();
         else await loadView(key);
     } catch (error) {
-        toast(error.message, true);
+        fail(error, `Não foi possível salvar o ${module.singular}.`);
     } finally {
         button.disabled = false;
         button.textContent = 'Salvar';
@@ -501,48 +333,45 @@ async function saveRecord(event) {
 async function removeRecord(key, id) {
     if (!state.token) {
         authDialog.showModal();
-        toast('Entre para continuar.', true);
-        return;
+        return showError('Login necessário', 'Entre para continuar.');
     }
-    if (!window.confirm(`Excluir este ${modules[key].singular}?`)) return;
+    if (!confirm(`Excluir este ${modules[key].singular}?`)) return;
     try {
-        const response = await api(`${modules[key].endpoint}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        const response = await api(`${modules[key].endpoint}/${id}`, { method: 'DELETE' });
         toast(response.message || 'Removido.');
         state.records[key] = null;
         await loadView(key);
     } catch (error) {
-        toast(error.message, true);
+        fail(error, `Não foi possível excluir o ${modules[key].singular}.`);
     }
 }
 
 async function login(event) {
     event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    const button = document.querySelector('#auth-submit');
+    if (!event.currentTarget.reportValidity()) return;
+    const button = $('#auth-submit');
     button.disabled = true;
     button.textContent = 'Entrando';
     try {
-        const credentials = Object.fromEntries(new FormData(form).entries());
+        const credentials = Object.fromEntries(new FormData(event.currentTarget));
         const response = await api('/auth/login', { method: 'POST', body: JSON.stringify(credentials) });
-        if (!response.token) throw new Error(response.message || 'Não foi possível entrar.');
+        if (!response.token) raise('Não foi possível entrar', response.message || 'A API não devolveu um token de acesso.');
         state.token = response.token;
         try {
-            const encoded = response.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-            const bytes = Uint8Array.from(atob(encoded), (char) => char.charCodeAt(0));
-            state.userName = JSON.parse(new TextDecoder().decode(bytes)).name || credentials.email;
+            const payload = response.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            state.userName = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(payload), (char) => char.charCodeAt(0)))).name || credentials.email;
         } catch {
             state.userName = credentials.email;
         }
         localStorage.setItem('bibliotech-token', state.token);
         localStorage.setItem('bibliotech-user', state.userName);
-        form.reset();
+        event.currentTarget.reset();
         authDialog.close();
         updateUser();
         toast('Bem-vindo.');
         await render();
     } catch (error) {
-        toast(error.message, true);
+        fail(error, 'Não foi possível entrar.');
     } finally {
         button.disabled = false;
         button.textContent = 'Entrar';
@@ -559,16 +388,14 @@ function signOut(announce = true) {
     if (announce) toast('Sessão encerrada.');
 }
 
-document.querySelectorAll('.nav-link, .brand').forEach((button) => button.addEventListener('click', (event) => {
-    event.preventDefault();
-    navigate(button.dataset.view);
-}));
-document.querySelector('#menu-toggle').addEventListener('click', () => document.querySelector('#sidebar').classList.toggle('open'));
-document.querySelector('#user-action').addEventListener('click', () => state.token ? signOut() : authDialog.showModal());
-document.querySelector('#top-login').addEventListener('click', () => state.token ? signOut() : authDialog.showModal());
-document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
-document.querySelector('#record-form').addEventListener('submit', saveRecord);
-document.querySelector('#auth-form').addEventListener('submit', login);
-document.querySelector('#today').textContent = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' }).format(new Date());
+document.querySelectorAll('.nav-link, .brand').forEach((button) => button.onclick = (event) => { event.preventDefault(); navigate(button.dataset.view); });
+$('#menu-toggle').onclick = () => $('#sidebar').classList.toggle('open');
+$('#user-action').onclick = () => state.token ? signOut() : authDialog.showModal();
+$('#top-login').onclick = () => state.token ? signOut() : authDialog.showModal();
+document.querySelectorAll('[data-close]').forEach((button) => button.onclick = () => button.closest('dialog').close());
+$('#error-close').onclick = () => errorDialog.close();
+$('#record-form').onsubmit = saveRecord;
+$('#auth-form').onsubmit = login;
+$('#today').textContent = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' }).format(new Date());
 updateUser();
 navigate('inicio');
