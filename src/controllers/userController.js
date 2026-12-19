@@ -1,4 +1,3 @@
-import userRepository from "../repositories/userRepository.js";
 import userService from "../services/userService.js";
 import User from "../models/User.js";
 
@@ -67,23 +66,27 @@ const userController = {
         }
     },
     criar: async (req, res) => {
-        const { name, email, password } = req.body;
-
-        const hashedPassword = await userService.hashPassword(password);
-
-        const user = new User(name, email, hashedPassword);
+        const { name, email, password } = req.body || {};
+        if (
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            !name.trim() ||
+            !email.trim() ||
+            !password.trim()
+        ) {
+            return res.status(400).json({
+                message: "Nome, email e senha são obrigatórios"
+            });
+        }
 
         try {
-            // validação simples para garantir que name e email não estejam vazios
-            if (name.trim() === "" || email.trim() === "" || password.trim() === "") {
-                return res.status(400).json({
-                    message: "Nome, email e senha são obrigatórios"
-                });
-            }
+            const hashedPassword = await userService.hashPassword(password);
+            const user = new User(name.trim(), email.trim(), hashedPassword);
 
             const resultado = await userService.criarUsuario(user);
 
-            res.status(201).json({
+            return res.status(201).json({
                 message: "Usuário criado com sucesso",
                 data: {
                     id: resultado.insertId
@@ -100,25 +103,33 @@ const userController = {
     },
     atualizar: async (req, res) => {
         const userId = Number(req.params.id);
-        const { name, email, password } = req.body;
-
-        const user = new User(name, email, password, userId);
+        const { name, email, password } = req.body || {};
+        if (
+            !Number.isInteger(userId) ||
+            userId <= 0 ||
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            !name.trim() ||
+            !email.trim() ||
+            !password.trim()
+        ) {
+            return res.status(400).json({
+                message: "ID, nome, email e senha são obrigatórios"
+            });
+        }
 
         try {
-            // validação simples para garantir que name e email não estejam vazios
-            if (name.trim() === "" || email.trim() === "" || password.trim() === "") {
-                return res.status(400).json({
-                    message: "Nome, email e senha são obrigatórios"
-                });
-            }
+            const hashedPassword = await userService.hashPassword(password);
+            const user = new User(name.trim(), email.trim(), hashedPassword, userId);
 
             const resultado = await userService.atualizarUsuario(user);
 
             if (resultado.affectedRows === 0) {
-                throw new Error("Usuário não encontrado");
+                return res.status(404).json({ message: "Usuário não encontrado" });
             }
 
-            res.status(200).json({
+            return res.status(200).json({
                 message: "Usuário atualizado com sucesso"
             });
         } catch (error) {
