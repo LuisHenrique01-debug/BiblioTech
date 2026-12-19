@@ -8,7 +8,7 @@ import livroRoutes from './routes/livroRoutes.js';
 import clientesRoutes from './routes/clientesRoutes.js';
 import emprestimoRoutes from './routes/emprestimoRoutes.js';
 
-const port = 3000;
+const port = process.env.SERVER_PORT;
 
 const app = express();
 	
